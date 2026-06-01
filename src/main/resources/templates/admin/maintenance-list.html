@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>維修紀錄查詢</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div th:replace="fragments/menu :: menu"></div>
+
+    <div class="container mt-4">
+        <h1 class="text-center">維修紀錄查詢</h1>
+
+        <!-- 搜尋表單 -->
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <form th:action="@{/admin/maintenance/search}" method="get" class="mb-4">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="form-label">零件ID</label>
+                            <input type="text" name="partId" class="form-control" th:value="${param.partId}">
+        <!-- 用途:將後端控制器中的 partId 參數的值顯示在搜尋框中。
+        	 ${param.partId} 會從 Thymeleaf 的模型中取出 partId 的值，並把它設定為 <input> 欄位的預設值（value）。
+        	 如果 partId 參數是從前端傳過來的，它會在頁面載入時顯示在欄位內，讓使用者可以知道自己正在搜尋的內容。
+			 param 是 Spring MVC 中的查詢參數（query parameter），用於將 URL 查詢參數傳遞至 Thymeleaf 模板。  -->                                 
+                            
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">使用者ID</label>
+                            <input type="text" name="userId" class="form-control" th:value="${param.userId}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">維修日期</label>
+                            <input type="date" name="actionDate" class="form-control" th:value="${param.actionDate}">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">操作類型</label>
+                            
+                            
+                            
+                            <select name="actionType" class="form-select">
+             <!-- 這段程式碼創建了一個下拉選單，並將 actionTypes 這個集合中的每個元素作為選項顯示。 -->               
+                                <option value="">全部</option>
+                                <option th:each="type : ${actionTypes}"
+                                        th:value="${type}"
+                                        th:text="${type}"
+                                        th:selected="${param.actionType == type}">
+                                </option>
+            <!-- th:each :是 Thymeleaf 的迴圈指令，用來遍歷 actionTypes 集合中的每一個 type，並為每個元素生成一個 <option> 標籤。
+            	 		 ${actionTypes} 會是後端傳遞到模板的資料
+            	 th:text :設定 <option> 標籤顯示的文字為 type 的文字值。
+            	 th:selected :如果 param.actionType 的值等於當前的 type，則這個選項會被選中。
+            	 		 這讓使用者在頁面載入時，根據已經選擇的操作類型來顯示對應的選項。
+             -->                    
+                                
+                                
+                            </select>
+                        
+                        
+                        
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary me-2">查詢</button>
+                        <a href="/admin/maintenance/search" class="btn btn-secondary">重置</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- 查詢結果表格 -->
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>維修ID</th>
+                        <th>零件ID</th>
+                        <th>操作人員</th>
+                        <th>操作類型</th>
+                        <th>維修日期</th>
+                        <th>說明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                
+                    <tr th:each="maintenance : ${maintenances}">
+                <!-- 顯示搜尋結果的表格 -->
+                <!-- th:each :使用 Thymeleaf 的 th:each 迴圈指令，從模型中的 maintenances 列表中迭代每一筆維修紀錄。 --> 
+                        <td th:text="${maintenance.maintenanceId}"></td>
+                        <td th:text="${maintenance.scooterPart.partId}"></td>
+                        <td th:text="${maintenance.admin.userId}"></td>
+                        <td th:text="${maintenance.actionType}"></td>
+                        <td th:text="${#temporals.format(maintenance.actionDate, 'yyyy-MM-dd')}"></td>
+                        <td th:text="${maintenance.notes}"></td>
+                    </tr>
+                    
+                    
+                    
+                    <tr th:if="${maintenances == null || #lists.isEmpty(maintenances)}">
+                        <td colspan="6" class="text-center">查無紀錄</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+HELP.md
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Local Docker Compose config with local secrets
+docker-compose.yml
+
+# Logs
+logs/
+*.log
+*.log.*
+*.gz
+
+# Java / Maven build outputs
+target/
+*.class
+pom.properties
+
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+# Node / frontend dependencies and build outputs
+node_modules/
+dist/
+build/
+
+# OS files
+.DS_Store
+Thumbs.db
